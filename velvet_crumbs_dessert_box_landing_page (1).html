@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Crumbs | Artisan Dessert Box untuk Teman Manismu</title>
+    
+    <!-- Google Fonts: Playfair Display (Elegan Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome untuk Ikon Elegan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Warna & Font Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDFB',
+                            100: '#FDF8F3',
+                            200: '#F7ECE1',
+                            300: '#EFE0D1',
+                        },
+                        blush: {
+                            100: '#FCEEF0',
+                            200: '#F8DCE0',
+                            300: '#F2C1C8',
+                            400: '#E59BA6',
+                            500: '#D47A88',
+                        },
+                        cocoa: {
+                            600: '#6D4C41',
+                            700: '#5D4037',
+                            800: '#4A322B',
+                            900: '#36221C',
+                        },
+                        gold: {
+                            300: '#E6C78A',
+                            400: '#D4AF37',
+                            500: '#B89228',
+                            600: '#9A781D',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(74, 50, 43, 0.08)',
+                        'glamour': '0 20px 50px -12px rgba(212, 175, 55, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Animasi Halus & Efek Glamor -->
+    <style>
+        /* Animasi mengambang lembut untuk elemen hero */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Gradien Teks Emas Lembut */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #B89228 0%, #DFBD69 50%, #9A781D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Kartu Glassmorphism Hangat */
+        .warm-glass {
+            background: rgba(255, 253, 251, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 199, 138, 0.35);
+        }
+
+        /* Transisi Reveal saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-cocoa-800 font-sans antialiased selection:bg-blush-300 selection:text-cocoa-900 overflow-x-hidden">
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 warm-glass transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-300 to-gold-300 flex items-center justify-center text-cocoa-900 shadow-sm group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-cake-candles text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cocoa-900">Velvet<span class="text-gold-500">Crumbs</span></span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-cocoa-600 -mt-1">Artisan Dessert Box</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-cocoa-700">
+                    <a href="#keunggulan" class="hover:text-gold-600 transition-colors">Keunggulan</a>
+                    <a href="#menu" class="hover:text-gold-600 transition-colors">Menu & Harga</a>
+                    <a href="#interaktif" class="hover:text-gold-600 transition-colors">Cek Mood Rasa</a>
+                    <a href="#testimoni" class="hover:text-gold-600 transition-colors">Kata Mereka</a>
+                </nav>
+
+                <!-- Tombol Keranjang Simulasi & CTA -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartDrawer()" aria-label="Buka Simulasi Pesanan" class="relative p-2.5 rounded-full bg-cream-200/80 hover:bg-blush-200 text-cocoa-800 transition-all">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+                    <a href="#menu" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cocoa-800 hover:bg-cocoa-900 text-cream-50 text-sm font-semibold shadow-soft transition-all hover:shadow-glamour">
+                        <span>Pesan Sekarang</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Dekorasi Latar Soft Pastel -->
+        <div class="absolute top-16 -left-24 w-80 h-80 bg-blush-200/60 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-96 h-96 bg-gold-300/25 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Teks Hero -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100 border border-blush-300/60 text-cocoa-700 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-sparkles text-gold-500"></i>
+                        <span>Teman Manis Nugas, Nongkrong & Self-Reward</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa-900 leading-[1.15]">
+                        Setiap Sendokan <br>
+                        <span class="italic font-medium text-gold-gradient">Lumer & Elegan</span> <br>
+                        Bikin Hari Makin Manis.
+                    </h1>
+
+                    <p class="text-cocoa-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Perpaduan *sponge cake* lembut, krim *velvet* yang ringan di lidah, dan *topping* melimpah dalam satu kotak estetik. Dirancang khusus buat kamu pencinta makanan manis dengan harga ramah kantong pelajar & mahasiswa.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-cocoa-800 to-cocoa-900 hover:from-cocoa-900 hover:to-black text-cream-50 font-semibold text-sm sm:text-base shadow-lg hover:shadow-glamour transition-all flex items-center justify-center gap-2.5">
+                            <span>Lihat Menu & Harga</span>
+                            <i class="fa-solid fa-arrow-right text-gold-300"></i>
+                        </a>
+                        <a href="#interaktif" class="w-full sm:w-auto px-7 py-4 rounded-full bg-cream-50 hover:bg-blush-100 text-cocoa-800 border border-gold-300/60 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-blush-500"></i>
+                            <span>Cari Rasa Sesuai Mood</span>
+                        </a>
+                    </div>
+
+                    <!-- Info Singkat Estetik -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-cocoa-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-gold-500"></i>
+                            <span>100% Bahan Pilihan</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-gold-500"></i>
+                            <span>Kemasan Higienis & Cantik</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-gold-500"></i>
+                            <span>Mulai Rp 22.000-an</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Showcase Dessert Box -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <!-- Bingkai Glamor Utama -->
+                        <div class="rounded-[2rem] p-3 bg-gradient-to-br from-gold-300/50 via-blush-200/50 to-cream-200 shadow-glamour animate-float">
+                            <div class="relative rounded-[1.6rem] overflow-hidden bg-cream-200 aspect-[4/3]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Ilustrasi Tampilan Lapisan Dessert Box Cokelat Lumer" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x600/F8DCE0/4A322B?text=Velvet+Crumbs+Dessert+Box';"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-cocoa-900/50 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end text-cream-50">
+                                    <div>
+                                        <span class="text-xs uppercase tracking-widest text-gold-300 font-semibold">Signature Series</span>
+                                        <p class="font-serif text-lg sm:text-xl font-semibold">Belgian Choco Silk Box</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-cream-50/90 text-cocoa-900 text-xs font-bold">
+                                        Best Seller
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Melayang Kecil: Lapisan Rasa -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-6 -left-6 warm-glass px-5 py-3.5 rounded-2xl shadow-soft">
+                            <div class="w-10 h-10 rounded-xl bg-blush-200 flex items-center justify-center text-cocoa-800">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-cocoa-600">Tekstur Sempurna</p>
+                                <p class="text-sm font-bold text-cocoa-900">4 Lapisan Lumer di Mulut</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. KEUNGGULAN (TEPAT 3 KEUNGGULAN) ==================== -->
+    <section id="keunggulan" class="py-20 bg-cream-50 relative border-y border-cream-300/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600">Kenapa Memilih Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-2">
+                    Manisnya Pas, Bikin Hati Hangat
+                </h2>
+                <p class="text-cocoa-600 mt-3 text-sm sm:text-base">
+                    Kami meracik setiap kotak dessert dengan sepenuh hati agar kualitas rasa tetap mewah namun tetap bersahabat untuk dinikmati kapan saja.
+                </p>
+            </div>
+
+            <!-- Grid 3 Keunggulan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Keunggulan 1 -->
+                <div class="reveal group p-8 rounded-3xl bg-cream-100/70 hover:bg-blush-100/60 border border-gold-300/40 shadow-soft transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-200 to-blush-300 flex items-center justify-center text-cocoa-900 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spoon"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cocoa-900 mb-3">1. Lapisan Lumer & Tidak Eneg</h3>
+                    <p class="text-cocoa-600 text-sm leading-relaxed">
+                        Menggunakan krim *whipped* lembut yang seimbang tingkat kemanisannya, dipadukan dengan *cake* lembap dan saus cokelat premium yang lumer di setiap sendokan.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="reveal group p-8 rounded-3xl bg-cream-100/70 hover:bg-blush-100/60 border border-gold-300/40 shadow-soft transition-all duration-300 hover:-translate-y-1.5" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300/70 to-cream-300 flex items-center justify-center text-cocoa-900 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cocoa-900 mb-3">2. Porsi Pas & Ramah Kantong</h3>
+                    <p class="text-cocoa-600 text-sm leading-relaxed">
+                        Hadir dengan pilihan ukuran *personal* hingga *sharing* yang pas untuk uang saku pelajar dan mahasiswa, cocok buat teman belajar kelompok atau hadiah ulang tahun teman.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="reveal group p-8 rounded-3xl bg-cream-100/70 hover:bg-blush-100/60 border border-gold-300/40 shadow-soft transition-all duration-300 hover:-translate-y-1.5" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blush-200 to-gold-300/50 flex items-center justify-center text-cocoa-900 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cocoa-900 mb-3">3. Dibuat Fresh Setiap Hari</h3>
+                    <p class="text-cocoa-600 text-sm leading-relaxed">
+                        Seluruh varian dipanggang dan disusun segar setiap pagi sebelum dikirim, menjaga tekstur remahan biskuit tetap renyah dan krim tetap dingin maksimal.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MENU & DAFTAR HARGA (TEPAT 3 CONTOH HARGA / VARIAN) ==================== -->
+    <section id="menu" class="py-20 lg:py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Menu -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600">Pilihan Favorit</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-2">
+                        Menu & Contoh Daftar Harga
+                    </h2>
+                    <p class="text-cocoa-600 mt-2 text-sm sm:text-base max-w-xl">
+                        Pilih ukuran kotak favoritmu dan masukkan ke simulasi keranjang untuk menghitung estimasi total pesananmu.
+                    </p>
+                </div>
+
+                <!-- Pemilih Ukuran Interaktif (Berlaku untuk Semua Kartu Menu) -->
+                <div class="inline-flex items-center p-1.5 rounded-full bg-cream-200 border border-gold-300/50 self-start">
+                    <button id="btn-size-reg" onclick="setGlobalSize('regular')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa-800 text-cream-50 shadow transition-all">
+                        Personal Box (250ml)
+                    </button>
+                    <button id="btn-size-lrg" onclick="setGlobalSize('large')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-cocoa-700 hover:text-cocoa-900 transition-all">
+                        Sharing Box (500ml) +Rp 15rb
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid 3 Varian Menu & Contoh Harga -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Varian 1 -->
+                <div class="reveal rounded-3xl bg-cream-50 border border-gold-300/40 overflow-hidden shadow-soft hover:shadow-glamour transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-cream-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" 
+                                alt="Ilustrasi Belgian Choco Silk Dessert Box" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/4A322B/FDF8F3?text=Belgian+Choco+Silk';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cocoa-900/85 text-gold-300 text-xs font-semibold">
+                                Terlaris #1
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-serif text-xl font-bold text-cocoa-900">Belgian Choco Silk</h3>
+                            </div>
+                            <p class="text-cocoa-600 text-sm mt-2 leading-relaxed">
+                                *Chocolate sponge* lembut dilapisi *choco mousse* ringan, siraman *ganache* cokelat lumer, dan taburan *choco pearls* renyah.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-cocoa-500">Contoh Harga (<span class="size-label">Personal</span>)</span>
+                            <span id="price-1" class="font-serif text-xl font-bold text-cocoa-900">Rp 25.000</span>
+                        </div>
+                        <button onclick="addToCart('Belgian Choco Silk', 25000)" class="px-4 py-2.5 rounded-full bg-blush-200 hover:bg-blush-300 text-cocoa-900 text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 2 -->
+                <div class="reveal rounded-3xl bg-cream-50 border border-gold-300/40 overflow-hidden shadow-soft hover:shadow-glamour transition-all flex flex-col justify-between group" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-cream-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" 
+                                alt="Ilustrasi Strawberry Velvet Crumble Dessert Box" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/F8DCE0/4A322B?text=Strawberry+Velvet';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blush-500 text-white text-xs font-semibold">
+                                Segar & Manis
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-xl font-bold text-cocoa-900">Strawberry Velvet Crumble</h3>
+                            <p class="text-cocoa-600 text-sm mt-2 leading-relaxed">
+                                *Red velvet cake* dengan krim keju vanila yang lembut, selai stroberi asam-manis segar, serta remahan biskuit mentega keemasan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-cocoa-500">Contoh Harga (<span class="size-label">Personal</span>)</span>
+                            <span id="price-2" class="font-serif text-xl font-bold text-cocoa-900">Rp 27.000</span>
+                        </div>
+                        <button onclick="addToCart('Strawberry Velvet Crumble', 27000)" class="px-4 py-2.5 rounded-full bg-blush-200 hover:bg-blush-300 text-cocoa-900 text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 3 -->
+                <div class="reveal rounded-3xl bg-cream-50 border border-gold-300/40 overflow-hidden shadow-soft hover:shadow-glamour transition-all flex flex-col justify-between group" style="transition-delay: 200ms;">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-cream-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" 
+                                alt="Ilustrasi Lotus Caramel Tiramisu Dessert Box" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/E6C78A/4A322B?text=Lotus+Caramel+Bliss';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold-500 text-white text-xs font-semibold">
+                                Favorit Mahasiswa
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-xl font-bold text-cocoa-900">Lotus Caramel Tiramisu</h3>
+                            <p class="text-cocoa-600 text-sm mt-2 leading-relaxed">
+                                Perpaduan *sponge* aroma kopi ringan, krim *mascarpone-style* lembut, lelehan selai karamel rempah, dan kepingan biskuit karamel.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-cream-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-cocoa-500">Contoh Harga (<span class="size-label">Personal</span>)</span>
+                            <span id="price-3" class="font-serif text-xl font-bold text-cocoa-900">Rp 28.000</span>
+                        </div>
+                        <button onclick="addToCart('Lotus Caramel Tiramisu', 28000)" class="px-4 py-2.5 rounded-full bg-blush-200 hover:bg-blush-300 text-cocoa-900 text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Catatan Contoh Harga -->
+            <p class="text-center text-xs text-cocoa-500 mt-8 italic">
+                *Catatan: Harga yang tertera di atas merupakan contoh daftar harga ilustrasi untuk kebutuhan tampilan katalog.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERAKSI SECTION: MOOD MATCHER & KALKULATOR ==================== -->
+    <section id="interaktif" class="py-20 bg-gradient-to-b from-blush-100/70 via-cream-100 to-cream-50 border-y border-blush-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2.5rem] bg-cream-50 border border-gold-300/60 p-6 sm:p-10 lg:p-12 shadow-glamour reveal">
+                
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-300/30 text-gold-600 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-sparkles"></i> Fitur Interaktif Seru
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-3">
+                        Lagi Mood Apa Hari Ini?
+                    </h2>
+                    <p class="text-cocoa-600 text-sm sm:text-base mt-2">
+                        Bingung mau pilih varian yang mana? Pilih suasana hatimu sekarang, biar kami pilihkan teman manis yang paling pas!
+                    </p>
+                </div>
+
+                <!-- Pilihan Tombol Mood -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <button onclick="selectMood('nugas')" id="mood-btn-nugas" class="mood-btn p-4 rounded-2xl border-2 border-gold-400 bg-blush-100/60 text-left transition-all flex items-center gap-3.5 shadow-sm">
+                        <span class="text-2xl">💻</span>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Butuh Semangat Nugas</p>
+                            <p class="text-xs text-cocoa-600">Kejar deadline & begadang</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectMood('happy')" id="mood-btn-happy" class="mood-btn p-4 rounded-2xl border border-cream-300 bg-cream-100/50 hover:bg-blush-100/40 text-left transition-all flex items-center gap-3.5">
+                        <span class="text-2xl">🥳</span>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Lagi Happy & Rayain Sesuatu</p>
+                            <p class="text-xs text-cocoa-600">Self-reward & kumpul bareng</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectMood('klasik')" id="mood-btn-klasik" class="mood-btn p-4 rounded-2xl border border-cream-300 bg-cream-100/50 hover:bg-blush-100/40 text-left transition-all flex items-center gap-3.5">
+                        <span class="text-2xl">🧸</span>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Pengen yang Klasik & Nyaman</p>
+                            <p class="text-xs text-cocoa-600">Nonton film santai di kamar</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Hasil Rekomendasi Dinamis -->
+                <div id="mood-result-card" class="rounded-3xl bg-gradient-to-r from-cream-100 to-blush-100/80 border border-gold-300/50 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-all duration-300">
+                    <div class="space-y-2 text-center md:text-left">
+                        <span id="mood-tag" class="text-xs font-bold uppercase tracking-widest text-gold-600">Rekomendasi Teman Nugas</span>
+                        <h3 id="mood-title" class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-900">Lotus Caramel Tiramisu</h3>
+                        <p id="mood-desc" class="text-cocoa-700 text-sm sm:text-base max-w-xl leading-relaxed">
+                            Sentuhan aroma kopi tiramisu yang lembut berpadu dengan karamel manis pas banget buat nemenin fokus ngerjain tugas atau skripsi tanpa bikin bosan!
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-center md:items-end shrink-0 gap-3">
+                        <span id="mood-price" class="font-serif text-2xl font-bold text-cocoa-900">Rp 28.000</span>
+                        <button id="mood-add-btn" onclick="addRecommendedToCart()" class="px-6 py-3 rounded-full bg-cocoa-800 hover:bg-cocoa-900 text-cream-50 text-sm font-semibold shadow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping text-gold-300"></i>
+                            <span>Masukkan ke Simulasi Pesanan</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. TESTIMONI (TEPAT 4 CONTOH TESTIMONI) ==================== -->
+    <section id="testimoni" class="py-20 lg:py-24 bg-cream-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Testimoni -->
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600">Ulasan Pelanggan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-2">
+                    Cerita Manis dari Mereka
+                </h2>
+                <p class="text-cocoa-600 mt-3 text-sm sm:text-base">
+                    Berikut adalah 4 contoh ilustrasi tanggapan dari kalangan pelajar dan mahasiswa pencinta dessert box.
+                </p>
+                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-cream-200 text-cocoa-600 text-xs font-medium">
+                    *Catatan: Seluruh ulasan di bawah ini merupakan contoh testimoni ilustrasi
+                </span>
+            </div>
+
+            <!-- Grid 4 Contoh Testimoni -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Contoh Testimoni 1 -->
+                <div class="reveal p-7 rounded-3xl bg-cream-100/80 border border-gold-300/40 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-500 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blush-100 text-cocoa-600">Contoh Testimoni</span>
+                        </div>
+                        <p class="text-cocoa-700 text-sm sm:text-base italic leading-relaxed">
+                            "Suka banget sama tekstur krimnya yang ringan, nggak bikin eneg sama sekali. Belgian Choco Silk-nya jadi penyelamat mood pas lagi banyak tugas kuliah!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-4 border-t border-cream-200">
+                        <div class="w-10 h-10 rounded-full bg-blush-300 text-cocoa-900 font-serif font-bold flex items-center justify-center">
+                            N
+                        </div>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Nadia Putri (Ilustrasi)</p>
+                            <p class="text-xs text-cocoa-500">Mahasiswi Semester 5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Testimoni 2 -->
+                <div class="reveal p-7 rounded-3xl bg-cream-100/80 border border-gold-300/40 shadow-soft flex flex-col justify-between" style="transition-delay: 80ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-500 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blush-100 text-cocoa-600">Contoh Testimoni</span>
+                        </div>
+                        <p class="text-cocoa-700 text-sm sm:text-base italic leading-relaxed">
+                            "Kemasannya cantik dan rapi banget, cocok buat dikasih ke sahabat yang ulang tahun. Harganya juga masih aman banget buat kantong anak sekolah."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-4 border-t border-cream-200">
+                        <div class="w-10 h-10 rounded-full bg-gold-300 text-cocoa-900 font-serif font-bold flex items-center justify-center">
+                            R
+                        </div>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Raka Pratama (Ilustrasi)</p>
+                            <p class="text-xs text-cocoa-500">Pelajar SMA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Testimoni 3 -->
+                <div class="reveal p-7 rounded-3xl bg-cream-100/80 border border-gold-300/40 shadow-soft flex flex-col justify-between" style="transition-delay: 160ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-500 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blush-100 text-cocoa-600">Contoh Testimoni</span>
+                        </div>
+                        <p class="text-cocoa-700 text-sm sm:text-base italic leading-relaxed">
+                            "Varian Strawberry Velvet Crumble-nya segar banget! Perpaduan asam manis selai stroberi sama remahan biskuitnya bikin pengen nyendok terus."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-4 border-t border-cream-200">
+                        <div class="w-10 h-10 rounded-full bg-blush-200 text-cocoa-900 font-serif font-bold flex items-center justify-center">
+                            A
+                        </div>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Alya Salsabila (Ilustrasi)</p>
+                            <p class="text-xs text-cocoa-500">Mahasiswi Desain</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Testimoni 4 -->
+                <div class="reveal p-7 rounded-3xl bg-cream-100/80 border border-gold-300/40 shadow-soft flex flex-col justify-between" style="transition-delay: 240ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-500 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blush-100 text-cocoa-600">Contoh Testimoni</span>
+                        </div>
+                        <p class="text-cocoa-700 text-sm sm:text-base italic leading-relaxed">
+                            "Sering pesan ukuran Sharing Box buat dimakan bareng teman kosan pas malam minggu. Lotus Caramel Tiramisu-nya selalu jadi rebutan!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-4 border-t border-cream-200">
+                        <div class="w-10 h-10 rounded-full bg-cream-300 text-cocoa-900 font-serif font-bold flex items-center justify-center">
+                            D
+                        </div>
+                        <div>
+                            <p class="font-bold text-cocoa-900 text-sm">Dimas Saputra (Ilustrasi)</p>
+                            <p class="text-xs text-cocoa-500">Mahasiswa Teknik</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER ("FOSTER" / FOOTER LENGKAP) ==================== -->
+    <footer class="bg-cocoa-900 text-cream-200 pt-16 pb-10 border-t-4 border-gold-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cocoa-700">
+                
+                <!-- Kolom 1: Brand & Deskripsi -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blush-300 to-gold-300 flex items-center justify-center text-cocoa-900">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-cream-50">Velvet<span class="text-gold-300">Crumbs</span></span>
+                    </div>
+                    <p class="text-sm text-cream-300/80 leading-relaxed">
+                        Menghadirkan kebahagiaan manis dalam setiap kotak dessert berlapis lembut yang dirancang elegan dan bersahabat untuk remaja serta mahasiswa.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#footer-info" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-gold-500 text-cream-50 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#footer-info" aria-label="TikTok" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-gold-500 text-cream-50 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#footer-info" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-gold-500 text-cream-50 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Cepat -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-gold-300 mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-300/85">
+                        <li><a href="#" class="hover:text-gold-300 transition-colors">Beranda</a></li>
+                        <li><a href="#keunggulan" class="hover:text-gold-300 transition-colors">3 Keunggulan Utama</a></li>
+                        <li><a href="#menu" class="hover:text-gold-300 transition-colors">Menu & Contoh Harga</a></li>
+                        <li><a href="#interaktif" class="hover:text-gold-300 transition-colors">Rekomendasi Mood Rasa</a></li>
+                        <li><a href="#testimoni" class="hover:text-gold-300 transition-colors">Contoh Testimoni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Jam Operasional -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-gold-300 mb-4">Jam Operasional</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-300/85">
+                        <li class="flex justify-between">
+                            <span>Senin - Jumat:</span>
+                            <span class="font-medium text-cream-50">10.00 - 21.00 WIB</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu - Minggu:</span>
+                            <span class="font-medium text-cream-50">10.00 - 22.00 WIB</span>
+                        </li>
+                        <li class="pt-2 text-xs text-blush-300">
+                            <i class="fa-solid fa-snowflake mr-1"></i> Disarankan simpan di kulkas (chiller) agar tetap dingin & nikmat.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak Placeholder -->
+                <div id="footer-info">
+                    <h4 class="font-serif text-lg font-semibold text-gold-300 mb-4">Kontak & Lokasi</h4>
+                    <ul class="space-y-3 text-sm text-cream-300/85">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-gold-300 mt-1"></i>
+                            <span>Jl. Kampus Manis No. 12, Kawasan Mahasiswa (Alamat Contoh)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-gold-300"></i>
+                            <span>+62 812-0000-0000 (Kontak Contoh)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-gold-300"></i>
+                            <span>halo@velvetcrumbs-demo.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Disclaimer & Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream-300/65 text-center sm:text-left">
+                <p>
+                    &copy; 2026 Velvet Crumbs Dessert Box. Dibuat untuk tampilan katalog kuliner.
+                </p>
+                <p class="max-w-md">
+                    <strong>Disclaimer:</strong> Seluruh daftar harga, kontak, dan testimoni pada halaman ini merupakan contoh ilustrasi semata dan bukan klaim komersial nyata.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DRAWER SIMULASI KERANJANG PESANAN ==================== -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-cocoa-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-gold-300/50">
+        
+        <!-- Header Drawer -->
+        <div class="p-6 border-b border-cream-200 flex items-center justify-between bg-cream-100">
+            <div>
+                <h3 class="font-serif text-xl font-bold text-cocoa-900">Simulasi Keranjangmu</h3>
+                <p class="text-xs text-cocoa-600">Hitung estimasi pesanan dessert box favoritmu</p>
+            </div>
+            <button onclick="toggleCartDrawer()" aria-label="Tutup Keranjang" class="w-9 h-9 rounded-full bg-cream-200 hover:bg-blush-200 text-cocoa-800 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Footer Drawer (Total & Tombol Simulasi Checkout) -->
+        <div class="p-6 border-t border-cream-200 bg-cream-100 space-y-4">
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-cocoa-700">Estimasi Total:</span>
+                <span id="cart-total-price" class="font-serif text-2xl font-bold text-cocoa-900">Rp 0</span>
+            </div>
+            <button onclick="simulateCheckout()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-cocoa-800 to-cocoa-900 hover:from-cocoa-900 hover:to-black text-cream-50 font-semibold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-receipt text-gold-300"></i>
+                <span>Buat Ringkasan Pesanan</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL NOTIFIKASI RINGKASAN (PENGGANTI ALERT) ==================== -->
+    <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-xs">
+        <div class="bg-cream-50 rounded-3xl max-w-md w-full p-6 sm:p-8 border border-gold-300 shadow-2xl text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-blush-200 text-cocoa-900 mx-auto flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-heart text-blush-500"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-cocoa-900">Ringkasan Simulasi Siap!</h4>
+            <p id="summary-modal-text" class="text-sm text-cocoa-600 leading-relaxed whitespace-pre-line bg-cream-100 p-4 rounded-2xl border border-cream-200 text-left"></p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeSummaryModal()" class="flex-1 py-3 rounded-full bg-cocoa-800 hover:bg-cocoa-900 text-cream-50 text-sm font-semibold transition-colors">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Kecil saat Tambah Item -->
+    <div id="toast-notif" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-cocoa-900 text-cream-50 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fa-solid fa-circle-check text-gold-300"></i>
+        <span id="toast-message">Berhasil ditambahkan!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // State Aplikasi
+        let currentSize = 'regular'; // 'regular' atau 'large'
+        const sizeExtraPrice = 15000;
+        let cart = [];
+
+        // Data Harga Dasar Menu
+        const basePrices = {
+            1: 25000,
+            2: 27000,
+            3: 28000
+        };
+
+        // Data Rekomendasi Mood
+        const moodData = {
+            nugas: {
+                tag: 'Rekomendasi Teman Nugas',
+                title: 'Lotus Caramel Tiramisu',
+                desc: 'Sentuhan aroma kopi tiramisu yang lembut berpadu dengan karamel manis pas banget buat nemenin fokus ngerjain tugas atau skripsi tanpa bikin bosan!',
+                basePrice: 28000
+            },
+            happy: {
+                tag: 'Rekomendasi Momen Happy',
+                title: 'Strawberry Velvet Crumble',
+                desc: 'Warna merah muda yang cantik dengan sensasi asam-manis stroberi segar dan remahan biskuit renyah, pas buat merayakan pencapaian kecilmu hari ini!',
+                basePrice: 27000
+            },
+            klasik: {
+                tag: 'Rekomendasi Santai & Nyaman',
+                title: 'Belgian Choco Silk',
+                desc: 'Kelezatan cokelat klasik yang lumer dan menenangkan, teman terbaik untuk maraton serial favorit atau bersantai di akhir pekan.',
+                basePrice: 25000
+            }
+        };
+
+        let activeMoodKey = 'nugas';
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        // Ubah Ukuran Global pada Bagian Menu
+        function setGlobalSize(size) {
+            currentSize = size;
+            const btnReg = document.getElementById('btn-size-reg');
+            const btnLrg = document.getElementById('btn-size-lrg');
+            const sizeLabels = document.querySelectorAll('.size-label');
+
+            if (size === 'regular') {
+                btnReg.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa-800 text-cream-50 shadow transition-all';
+                btnLrg.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-cocoa-700 hover:text-cocoa-900 transition-all';
+                sizeLabels.forEach(el => el.textContent = 'Personal');
+            } else {
+                btnLrg.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa-800 text-cream-50 shadow transition-all';
+                btnReg.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-cocoa-700 hover:text-cocoa-900 transition-all';
+                sizeLabels.forEach(el => el.textContent = 'Sharing');
+            }
+
+            // Perbarui tampilan harga pada 3 kartu menu
+            const extra = size === 'large' ? sizeExtraPrice : 0;
+            document.getElementById('price-1').textContent = formatRupiah(basePrices[1] + extra);
+            document.getElementById('price-2').textContent = formatRupiah(basePrices[2] + extra);
+            document.getElementById('price-3').textContent = formatRupiah(basePrices[3] + extra);
+        }
+
+        // Pilih Mood Interaktif
+        function selectMood(moodKey) {
+            activeMoodKey = moodKey;
+            const data = moodData[moodKey];
+
+            // Reset gaya semua tombol mood
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-gold-400', 'bg-blush-100/60', 'shadow-sm');
+                btn.classList.add('border', 'border-cream-300', 'bg-cream-100/50');
+            });
+
+            // Aktifkan tombol mood terpilih
+            const activeBtn = document.getElementById('mood-btn-' + moodKey);
+            activeBtn.classList.remove('border', 'border-cream-300', 'bg-cream-100/50');
+            activeBtn.classList.add('border-2', 'border-gold-400', 'bg-blush-100/60', 'shadow-sm');
+
+            // Update konten kartu hasil
+            document.getElementById('mood-tag').textContent = data.tag;
+            document.getElementById('mood-title').textContent = data.title;
+            document.getElementById('mood-desc').textContent = data.desc;
+            document.getElementById('mood-price').textContent = formatRupiah(data.basePrice);
+        }
+
+        // Tambah Item dari Rekomendasi Mood
+        function addRecommendedToCart() {
+            const data = moodData[activeMoodKey];
+            addToCart(data.title, data.basePrice, 'Personal');
+        }
+
+        // Tambah Item ke Simulasi Keranjang
+        function addToCart(name, basePrice, forcedSize = null) {
+            const sizeUsed = forcedSize ? forcedSize : (currentSize === 'large' ? 'Sharing' : 'Personal');
+            const finalPrice = (sizeUsed === 'Sharing' && !forcedSize) ? basePrice + sizeExtraPrice : basePrice;
+            const itemKey = `${name} (${sizeUsed})`;
+
+            const existingItem = cart.find(item => item.key === itemKey);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: name,
+                    size: sizeUsed,
+                    price: finalPrice,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${itemKey} masuk ke simulasi pesanan!`);
+        }
+
+        // Ubah Kuantitas Item di Keranjang
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Perbarui Tampilan UI Keranjang
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-cream-200 mx-auto flex items-center justify-center text-cocoa-500 text-2xl">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <p class="font-serif text-lg font-semibold text-cocoa-800">Keranjang Masih Kosong</p>
+                        <p class="text-xs text-cocoa-500 max-w-xs mx-auto">Yuk pilih varian dessert box favoritmu di bagian menu untuk menghitung estimasi harga!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-cocoa-900 text-sm">${item.name}</p>
+                        <span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-blush-100 text-cocoa-700 mt-0.5">Ukuran ${item.size}</span>
+                        <p class="text-xs font-semibold text-gold-600 mt-1">${formatRupiah(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-cream-50 px-2 py-1 rounded-full border border-cream-300">
+                        <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-full hover:bg-blush-200 text-cocoa-800 text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-full hover:bg-blush-200 text-cocoa-800 text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buka / Tutup Drawer Keranjang
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // Simulasi Buat Ringkasan Pesanan
+        function simulateCheckout() {
+            if (cart.length === 0) {
+                showToast('Pilih minimal 1 varian dessert box dulu ya!');
+                return;
+            }
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const lines = cart.map(item => `• ${item.qty}x ${item.name} (${item.size}) = ${formatRupiah(item.price * item.qty)}`);
+            
+            const summaryText = `Detail Simulasi Pesanan:\n\n${lines.join('\n')}\n\nEstimasi Total: ${formatRupiah(totalPrice)}\n\n(Ini adalah fitur simulasi perhitungan pesanan untuk tampilan landing page)`;
+
+            document.getElementById('summary-modal-text').textContent = summaryText;
+            toggleCartDrawer();
+            
+            const modal = document.getElementById('summary-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSummaryModal() {
+            const modal = document.getElementById('summary-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Notifikasi Toast Lembut
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // Animasi Scroll Reveal
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 70) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCartUI();
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
